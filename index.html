@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cookie Jar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">🍪</span>
+      <h1>The Cookie Jar</h1>
+    </div>
+    <button id="cart-toggle" class="cart-toggle" aria-label="Open cart">
+      Cart <span id="cart-count" class="cart-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Fresh-baked, every morning.</h2>
+      <p>Hand-rolled cookies delivered to your door.</p>
+    </section>
+
+    <section class="products" id="products" aria-label="Cookies for sale"></section>
+  </main>
+
+  <aside id="cart-panel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <button id="checkout-btn" class="checkout-btn" disabled>Checkout</button>
+    </div>
+  </aside>
+
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h2>Checkout</h2>
+      <form id="checkout-form">
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Delivery address
+          <textarea name="address" rows="3" required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="checkout-cancel">Cancel</button>
+          <button type="submit">Place order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmation" class="confirmation" aria-hidden="true">
+    <div class="confirmation-content">
+      <h2>Thanks for your order! 🍪</h2>
+      <p id="confirmation-message"></p>
+      <button id="confirmation-close">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
